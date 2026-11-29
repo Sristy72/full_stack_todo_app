@@ -9,6 +9,11 @@ class AppTheme {
   static ThemeData lightTheme = ThemeData(
     useMaterial3: true,
 
+    fontFamily: 'PlusJakartaSans',
+
+    textTheme: ThemeData.light().textTheme.apply(
+      fontFamily: 'PlusJakartaSans',
+    ),
     scaffoldBackgroundColor: AppColors.background,
 
     colorScheme: ColorScheme.fromSeed(
