@@ -37,7 +37,7 @@ class AppButton extends StatelessWidget {
           height: 22,
           child: CircularProgressIndicator(),
         )
-            : Text(text, style: TextStyle(color: textColor),),
+            : Text(text, style: TextStyle(color: textColor, fontWeight: FontWeight.w700, fontSize: 16),),
       ),
     );
   }

@@ -21,7 +21,7 @@ class _LoginScreenState extends State<LoginScreen> {
     return Scaffold(
       appBar: AppBar(),
       body: Padding(
-        padding: const EdgeInsets.all(18.0),
+        padding: const EdgeInsets.only(left: 18.0, right: 18, bottom: 18),
         child: SafeArea(
           child: SingleChildScrollView(
             child: Column(
@@ -44,12 +44,14 @@ class _LoginScreenState extends State<LoginScreen> {
                 TextfieldTitleText(text: 'Password'),
                 SizedBox(height: 7),
                 AppTextField(
+                  hint: 'Enter a strong password',
                   borderRadius: 12,
                   prefixIcon: Icon(Icons.lock_outline),
                   suffixIcon: Icon(Icons.remove_red_eye),
                 ),
                 SizedBox(height: 14.5),
-                Align(alignment: Alignment.topRight,
+                Align(
+                  alignment: Alignment.topRight,
                   child: TextButton(
                     onPressed: () {},
                     child: Text(
@@ -57,13 +59,70 @@ class _LoginScreenState extends State<LoginScreen> {
                       style: TextStyle(
                         fontSize: 13.5,
                         fontWeight: FontWeight.w700,
-                        color: Color(0xFF5146D9)
+                        color: Color(0xFF5146D9),
                       ),
                     ),
                   ),
                 ),
-                SizedBox(height: 29.5,),
-                AppButton(text: 'Log in')
+                SizedBox(height: 20),
+                AppButton(text: 'Log in'),
+                SizedBox(height: 22),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Divider(height: 1, color: Color(0xFF9C9BB3)),
+                    ),
+                    SizedBox(width: 12),
+                    Text('or continue with'),
+                    SizedBox(width: 12),
+                    Expanded(
+                      child: Divider(height: 1, color: Color(0xFF9C9BB3)),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 22),
+                Center(
+                  child: Container(
+                    width: double.infinity,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      border: Border.all(color: Color(0xFFD6D4EA)),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: IconButton(
+                      onPressed: () {},
+                      icon: Image.asset(
+                        AppImages.googleLogo,
+                        width: 22,
+                        height: 22,
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 15),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      'Don\'t have an account?',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {},
+                      child: Text(
+                        'Sign Up',
+                        style: TextStyle(
+                          color: Color(0xFF5146D9),
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ],
             ),
           ),
