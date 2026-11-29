@@ -16,10 +16,7 @@ class AppButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20)
-      ),
+    return SizedBox(
       width: double.infinity,
       height: AppDimensions.buttonHeight,
       child: ElevatedButton(
@@ -27,8 +24,9 @@ class AppButton extends StatelessWidget {
         style: ElevatedButton.styleFrom(
           backgroundColor: Color(0xFF5146D9),
           disabledBackgroundColor: Color(0xFF5146D9),
-          // foregroundColor: Colors.white,
-          // disabledForegroundColor: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
           elevation: 0,
         ),
         child: isLoading

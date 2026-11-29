@@ -3,6 +3,8 @@ import 'package:full_stack_todo_app/core/common/widgets/app_button.dart';
 import 'package:full_stack_todo_app/core/common/widgets/app_text_field.dart';
 import 'package:full_stack_todo_app/core/common/widgets/app_title_text.dart';
 import 'package:full_stack_todo_app/core/constants/app_images.dart';
+import 'package:full_stack_todo_app/features/auth/screens/signup_screen.dart';
+import 'package:full_stack_todo_app/features/auth/widgets/navigator_screen.dart';
 
 import '../../../core/common/widgets/app_subtitle_text.dart';
 import '../../../core/common/widgets/app_title_and_logo.dart';
@@ -100,28 +102,15 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 SizedBox(height: 15),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'Don\'t have an account?',
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w400,
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: () {},
-                      child: Text(
-                        'Sign Up',
-                        style: TextStyle(
-                          color: Color(0xFF5146D9),
-                          fontSize: 14,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    ),
-                  ],
+                AppAuthFooter(
+                  message: 'Don\'t have an account?',
+                  buttonText: 'Sign Up',
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(builder: (context) => SignupScreen()),
+                    );
+                  },
                 ),
               ],
             ),
