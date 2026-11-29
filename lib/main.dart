@@ -1,4 +1,6 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:full_stack_todo_app/features/splash/splash_screen.dart';
 
 main(){
   runApp(MyApp());
@@ -10,6 +12,8 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return MaterialApp(
+      home: SplashScreen(),
+    );
   }
 }
