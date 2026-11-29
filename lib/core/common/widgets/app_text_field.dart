@@ -10,7 +10,6 @@ class AppTextField extends StatelessWidget {
   final Color color;
   final Icon? suffixIcon;
   final Icon? prefixIcon;
-  final Color borderColor;
   final double borderRadius;
 
 
@@ -24,7 +23,6 @@ class AppTextField extends StatelessWidget {
     this.keyboardType,
     this.color = Colors.white,
     this.suffixIcon,
-    this.borderColor = Colors.blue,
     required this.borderRadius, this.prefixIcon,
   });
 
@@ -47,21 +45,21 @@ class AppTextField extends StatelessWidget {
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(borderRadius),
           borderSide: BorderSide(
-            color: borderColor,
+            color: Color(0xFFD6D4EA),
             width: 1.5
           )
         ),
         enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(borderRadius),
           borderSide: BorderSide(
-            color: borderColor,
+            color: Color(0xFFD6D4EA),
               width: 1.5
           )
         ),
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(borderRadius),
           borderSide: BorderSide(
-            color: borderColor,
+            color: Color(0xFF5146D9),
               width: 1.5
           )
         ),
