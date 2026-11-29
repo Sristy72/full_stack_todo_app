@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:full_stack_todo_app/core/common/widgets/app_button.dart';
 import 'package:full_stack_todo_app/core/common/widgets/app_text_field.dart';
 import 'package:full_stack_todo_app/core/common/widgets/app_title_text.dart';
 import 'package:full_stack_todo_app/core/constants/app_images.dart';
@@ -61,7 +62,8 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                 ),
-                SizedBox(height: 29.5,)
+                SizedBox(height: 29.5,),
+                AppButton(text: 'Log in')
               ],
             ),
           ),

@@ -5,21 +5,19 @@ class AppButton extends StatelessWidget {
   final String text;
   final VoidCallback? onPressed;
   final bool isLoading;
-  final Gradient? gradient;
   final Color? textColor;
 
   const AppButton({
     super.key,
     required this.text,
     this.onPressed,
-    this.isLoading = false, this.gradient, this.textColor,
+    this.isLoading = false, this.textColor = Colors.white,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        gradient: gradient,
         borderRadius: BorderRadius.circular(20)
       ),
       width: double.infinity,
@@ -27,9 +25,10 @@ class AppButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: isLoading ? null : onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: Colors.transparent,
-          disabledBackgroundColor: Colors.transparent,
-          shadowColor: Colors.transparent,
+          backgroundColor: Color(0xFF5146D9),
+          disabledBackgroundColor: Color(0xFF5146D9),
+          // foregroundColor: Colors.white,
+          // disabledForegroundColor: Colors.white,
           elevation: 0,
         ),
         child: isLoading
