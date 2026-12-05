@@ -8,8 +8,8 @@ class AppTextField extends StatelessWidget {
   final bool obscureText;
   final TextInputType? keyboardType;
   final Color color;
-  final Icon? suffixIcon;
-  final Icon? prefixIcon;
+  final Widget? suffixIcon;
+  final Widget? prefixIcon;
   final double borderRadius;
 
 
@@ -64,10 +64,18 @@ class AppTextField extends StatelessWidget {
           )
         ),
         errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(borderRadius),
           borderSide: BorderSide(
             color: Colors.red,
               width: 1.5
           )
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(borderRadius),
+          borderSide: BorderSide(
+            color: Colors.red,
+            width: 1.5,
+          ),
         ),
       ),
     );

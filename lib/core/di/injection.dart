@@ -1,4 +1,6 @@
 import 'package:get_it/get_it.dart';
+import '../../features/auth/bloc/auth_bloc.dart';
+import '../../features/auth/data/repository/auth_repository.dart';
 import '../network/api_client.dart';
 import '../network/service/auth_storage_service.dart';
 import '../network/service/secure_storage_service.dart';
@@ -24,17 +26,21 @@ Future<void> setupDependencies() async {
   );
 
   // Repositories
-  // getIt.registerLazySingleton<AuthRepository>(() =>
-  //     AuthRepository(
-  //         apiClient: getIt<ApiClient>(),
-  //         authStorageService: getIt<AuthStorageService>()));
-  //
+  getIt.registerLazySingleton<AuthRepository>(
+        () => AuthRepository(
+          apiClient: getIt<ApiClient>(),
+          authStorageService: getIt<AuthStorageService>(),
+        ),
+  );
+
   // getIt.registerLazySingleton<HomeRepository>(
   //       () => HomeRepository(apiClient: getIt<ApiClient>()),
   // );
 
   // Blocs
-  // getIt.registerFactory<AuthBloc>(() => AuthBloc(authRepository: getIt<AuthRepository>()));
+  getIt.registerFactory<AuthBloc>(
+        () => AuthBloc(authRepository: getIt<AuthRepository>()),
+  );
   // getIt.registerFactory<HomeBloc>(() => HomeBloc(
   //       homeRepository: getIt<HomeRepository>(),
   //       authStorageService: getIt<AuthStorageService>(),

@@ -39,4 +39,29 @@ class Validators {
 
     return null;
   }
+
+  static String? phoneNumber(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Phone number is required';
+    }
+
+    final digitsOnly = value.replaceAll(RegExp(r'[\s\-\(\)\+]'), '');
+    if (digitsOnly.length < 7 || !RegExp(r'^\d+$').hasMatch(digitsOnly)) {
+      return 'Enter a valid phone number';
+    }
+
+    return null;
+  }
+
+  static String? confirmPassword(String? value, String password) {
+    if (value == null || value.isEmpty) {
+      return 'Confirm password is required';
+    }
+
+    if (value != password) {
+      return 'Passwords do not match';
+    }
+
+    return null;
+  }
 }

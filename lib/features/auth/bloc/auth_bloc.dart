@@ -1,5 +1,5 @@
-
 import 'package:bloc/bloc.dart';
+import 'package:full_stack_todo_app/features/auth/data/models/request/sign_in_request_model.dart';
 import 'package:full_stack_todo_app/features/auth/data/models/request/sign_up_request_model.dart';
 import '../data/repository/auth_repository.dart';
 import 'auth_event.dart';
@@ -14,8 +14,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     on<Logout>(_logout);
     on<RememberMe>(_rememberMe);
     on<PasswordVisibilityCheck>(_passwordVisibilityCheck);
+    on<ConfirmPasswordVisibilityCheck>(_confirmPasswordVisibilityCheck);
     on<TermsAndCondition>(_termsAndCondition);
-    on<ForgotPass>(_forgotPass);
+    //on<ForgotPass>(_forgotPass);
   }
 
   void _termsAndCondition(TermsAndCondition event, Emitter<AuthState> emit) {
@@ -23,33 +24,47 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   }
 
   void _passwordVisibilityCheck(
-      PasswordVisibilityCheck event,
-      Emitter<AuthState> emit,
-      ) {
+    PasswordVisibilityCheck event,
+    Emitter<AuthState> emit,
+  ) {
     emit(state.copyWith(isPasswordVisible: !state.isPasswordVisible));
+  }
+
+  void _confirmPasswordVisibilityCheck(
+    ConfirmPasswordVisibilityCheck event,
+    Emitter<AuthState> emit,
+  ) {
+    emit(
+      state.copyWith(
+        isConfirmPasswordVisible: !state.isConfirmPasswordVisible,
+      ),
+    );
   }
 
   void _rememberMe(RememberMe event, Emitter<AuthState> emit) {
     emit(state.copyWith(isRememberMe: event.value));
   }
 
-  // Future<void> _login(Login event, Emitter<AuthState> emit) async {
-  //   emit(state.copyWith(status: AuthStatus.loading));
-  //
-  //   try {
-  //     final request = LoginRequestModel(
-  //       email: event.email,
-  //       password: event.password,
-  //     );
-  //
-  //     final response = await authRepository.login(request);
-  //     emit(
-  //       state.copyWith(status: AuthStatus.authenticated, user: response.user),
-  //     );
-  //   } catch (e) {
-  //     emit(state.copyWith(status: AuthStatus.failure, errorMsg: e.toString()));
-  //   }
-  // }
+  Future<void> _login(Login event, Emitter<AuthState> emit) async {
+    emit(state.copyWith(status: AuthStatus.loading));
+
+    try {
+      final request = LoginRequestModel(
+        username: event.usename,
+        password: event.password,
+      );
+
+      await authRepository.login(request);
+      emit(
+        state.copyWith(
+          status: AuthStatus.authenticated,
+          successMsg: 'Logged in successfully!',
+        ),
+      );
+    } catch (e) {
+      emit(state.copyWith(status: AuthStatus.failure, errorMsg: e.toString()));
+    }
+  }
   //
   // Future<void> _forgotPass(ForgotPass event, Emitter<AuthState> emit) async {
   //   emit(state.copyWith(status: AuthStatus.loading));
@@ -81,12 +96,21 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
     try {
       final register = SignupRequestModel(
-        name: event.name,
+        username: event.username,
+        firstName: event.firstName,
+        lastName: event.lastName,
+        role: event.role,
+        phoneNumber: event.phoneNumber,
         email: event.email,
-        password: event.password, username: '', firstName: '', lastName: '', role: '', phoneNumber: '',
+        password: event.password,
       );
       await authRepository.signUp(register);
-      emit(state.copyWith(status: AuthStatus.authenticated));
+      emit(
+        state.copyWith(
+          status: AuthStatus.authenticated,
+          successMsg: 'Account created successfully! Please log in.',
+        ),
+      );
     } catch (e) {
       emit(state.copyWith(status: AuthStatus.failure, errorMsg: e.toString()));
     }

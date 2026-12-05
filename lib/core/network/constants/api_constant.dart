@@ -1,10 +1,10 @@
 class ApiConstants {
   ApiConstants._();
 
-  static const String baseUrl = 'https://192.168.10.109:8000/api/v1';
+  static const String baseUrl = 'http://192.168.10.109:8000';
 
   //auth
-  static const String login = '$baseUrl/auth/login';
+  static const String login = '$baseUrl/auth/token';
   static const String register = '$baseUrl/auth/';
   static const String forgotPass = '$baseUrl/auth/forgot-password';
   static const String logout = 'auth/logout';

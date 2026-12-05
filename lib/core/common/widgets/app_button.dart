@@ -33,7 +33,10 @@ class AppButton extends StatelessWidget {
             ? const SizedBox(
           width: 22,
           height: 22,
-          child: CircularProgressIndicator(),
+          child: CircularProgressIndicator(
+            color: Colors.white,
+            strokeWidth: 2.5,
+          ),
         )
             : Text(text, style: TextStyle(color: textColor, fontWeight: FontWeight.w700, fontSize: 16),),
       ),

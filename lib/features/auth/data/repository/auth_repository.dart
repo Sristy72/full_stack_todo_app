@@ -1,10 +1,12 @@
+import 'package:dio/dio.dart';
 import 'package:full_stack_todo_app/features/auth/data/models/request/sign_up_request_model.dart';
 import 'package:full_stack_todo_app/features/auth/data/models/response/sign_up_response_model.dart';
 
 import '../../../../core/network/api_client.dart';
 import '../../../../core/network/constants/api_constant.dart';
 import '../../../../core/network/service/auth_storage_service.dart';
-import '../../bloc/auth_event.dart';
+import '../models/request/sign_in_request_model.dart';
+import '../models/response/sign_in_response_model.dart';
 
 class AuthRepository {
   final ApiClient apiClient;
@@ -12,24 +14,53 @@ class AuthRepository {
 
   AuthRepository({required this.apiClient, required this.authStorageService});
 
-  // Future<LoginResponseModel> login(LoginRequestModel request) async {
-  //   final response = await apiClient.post(ApiConstants.login, data: request.toJson());
-  //
-  //   final loginResponse = LoginResponseModel.fromJson(response.data);
-  //
-  //   await authStorageService.saveAccessToken(loginResponse.accessToken);
-  //   await authStorageService.saveRefreshToken(loginResponse.refreshToken);
-  //   await authStorageService.saveUserId(loginResponse.user.id);
-  //
-  //   return loginResponse;
-  // }
+  Future<LoginResponseModel> login(LoginRequestModel request) async {
+    final response = await apiClient.post(
+      ApiConstants.login,
+      data: request.toJson(),
+    );
 
-  Future<SignupResponseModel> signUp(SignupRequestModel register)async{
-    final response =  await apiClient.post(ApiConstants.register, data: register.toJson());
+    final rawData = response.data;
+    final Map<String, dynamic> payload = rawData is Map<String, dynamic>
+        ? (rawData['data'] is Map<String, dynamic>
+            ? rawData['data'] as Map<String, dynamic>
+            : rawData)
+        : <String, dynamic>{};
 
-    final registerResponse = SignupResponseModel.fromJson(response.data);
+    final loginResponse = LoginResponseModel.fromJson(payload);
 
-    return registerResponse;
+    if (loginResponse.accessToken.isNotEmpty) {
+      await authStorageService.saveAccessToken(loginResponse.accessToken);
+    }
+    return loginResponse;
+  }
+
+  Future<Response<dynamic>> login(LoginRequestModel request) async {
+    return await apiClient.post(
+        ApiConstants.login,
+        data: request.toJson(),
+      options: Options(
+        contentType: Headers.formUrlEncodedContentType,
+      ),
+    );
+  }
+
+  Future<SignupResponseModel> signUp(SignupRequestModel register) async {
+    final response = await apiClient.post(
+      ApiConstants.register,
+      data: register.toJson(),
+    );
+
+    final rawData = response.data;
+    final Map<String, dynamic> payload = rawData is Map<String, dynamic>
+        ? (rawData['data'] is Map<String, dynamic>
+              ? rawData['data'] as Map<String, dynamic>
+              : (rawData['user'] is Map<String, dynamic>
+                    ? rawData['user'] as Map<String, dynamic>
+                    : rawData))
+        : <String, dynamic>{};
+
+    return SignupResponseModel.fromJson(payload);
   }
 
   // Future<ForgotPasswordResponseModel> forgotPass(
@@ -42,8 +73,7 @@ class AuthRepository {
   //   return forgotPassResponse;
   // }
 
-  Future logout()async{
+  Future logout() async {
     await authStorageService.clearToken();
   }
-
 }

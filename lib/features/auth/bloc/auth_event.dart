@@ -1,10 +1,10 @@
 abstract class AuthEvent {}
 
 class Login extends AuthEvent {
-  final String email;
+  final String usename;
   final String password;
 
-  Login({required this.email, required this.password});
+  Login({required this.usename, required this.password});
 }
 
 class Signup extends AuthEvent {
@@ -14,14 +14,16 @@ class Signup extends AuthEvent {
   final String lastName;
   final String role;
   final String phoneNumber;
+  final String password;
 
   Signup({
     required this.username,
     required this.email,
     required this.firstName,
     required this.lastName,
-    required this.role,
+    this.role = 'user',
     required this.phoneNumber,
+    required this.password,
   });
 }
 
@@ -34,6 +36,8 @@ class ForgotPass extends AuthEvent {
 class Logout extends AuthEvent {}
 
 class PasswordVisibilityCheck extends AuthEvent {}
+
+class ConfirmPasswordVisibilityCheck extends AuthEvent {}
 
 class RememberMe extends AuthEvent {
   final bool value;

@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:full_stack_todo_app/core/constants/app_images.dart';
+import 'package:full_stack_todo_app/core/di/injection.dart';
+import 'package:full_stack_todo_app/core/network/service/auth_storage_service.dart';
+import 'package:full_stack_todo_app/features/home/screens/home_screen.dart';
 
 import '../auth/screens/login_screen.dart';
 
@@ -23,12 +26,18 @@ class _SplashScreenState extends State<SplashScreen>
       duration: const Duration(seconds: 3),
     );
 
-    _controller.addStatusListener((status) {
+    _controller.addStatusListener((status) async {
       if (status == AnimationStatus.completed && mounted) {
+        final isLoggedIn = getIt.isRegistered<AuthStorageService>()
+            ? await getIt<AuthStorageService>().isLoggedIn()
+            : false;
+
+        if (!mounted) return;
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => const LoginScreen(),
+            builder: (context) =>
+                isLoggedIn ? const HomeScreen() : const LoginScreen(),
           ),
         );
       }
