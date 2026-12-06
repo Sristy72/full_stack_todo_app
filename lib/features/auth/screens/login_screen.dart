@@ -9,6 +9,7 @@ import 'package:full_stack_todo_app/core/utils/validators.dart';
 import 'package:full_stack_todo_app/features/auth/bloc/auth_bloc.dart';
 import 'package:full_stack_todo_app/features/auth/bloc/auth_event.dart';
 import 'package:full_stack_todo_app/features/auth/bloc/auth_state.dart';
+import 'package:full_stack_todo_app/features/auth/screens/change_password_screen.dart';
 import 'package:full_stack_todo_app/features/auth/screens/signup_screen.dart';
 import 'package:full_stack_todo_app/features/auth/widgets/navigator_screen.dart';
 import 'package:full_stack_todo_app/features/home/screens/home_screen.dart';
@@ -138,7 +139,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       Align(
                         alignment: Alignment.topRight,
                         child: TextButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            Navigator.push(context, MaterialPageRoute(builder: (context) => ChangePasswordScreen()));
+                          },
                           child: const Text(
                             'Forgot Password?',
                             style: TextStyle(
