@@ -50,7 +50,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
     try {
       final request = LoginRequestModel(
-        username: event.usename,
+        username: event.username,
         password: event.password,
       );
 

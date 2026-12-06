@@ -18,6 +18,9 @@ class AuthRepository {
     final response = await apiClient.post(
       ApiConstants.login,
       data: request.toJson(),
+      options: Options(
+        contentType: Headers.formUrlEncodedContentType,
+      ),
     );
 
     final rawData = response.data;
@@ -33,16 +36,6 @@ class AuthRepository {
       await authStorageService.saveAccessToken(loginResponse.accessToken);
     }
     return loginResponse;
-  }
-
-  Future<Response<dynamic>> login(LoginRequestModel request) async {
-    return await apiClient.post(
-        ApiConstants.login,
-        data: request.toJson(),
-      options: Options(
-        contentType: Headers.formUrlEncodedContentType,
-      ),
-    );
   }
 
   Future<SignupResponseModel> signUp(SignupRequestModel register) async {

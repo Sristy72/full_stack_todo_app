@@ -44,7 +44,7 @@ Widget _buildLoginApp(AuthBloc authBloc) {
 }
 
 void main() {
-  testWidgets('LoginScreen validates email and password fields',
+  testWidgets('LoginScreen validates username and password fields',
       (tester) async {
     final repo = FakeLoginAuthRepository();
     final bloc = AuthBloc(authRepository: repo);
@@ -57,7 +57,7 @@ void main() {
     await tester.tap(loginButton);
     await tester.pump();
 
-    expect(find.text('Email is required'), findsOneWidget);
+    expect(find.text('Username is required'), findsOneWidget);
     expect(find.text('Password is required'), findsOneWidget);
     expect(repo.lastLoginRequest, isNull);
   });
@@ -84,7 +84,7 @@ void main() {
     await tester.pumpWidget(_buildLoginApp(bloc));
 
     final fields = find.byType(TextFormField);
-    await tester.enterText(fields.at(0), 'john@example.com');
+    await tester.enterText(fields.at(0), 'johndoe');
     await tester.enterText(fields.at(1), 'secret123');
 
     final loginButton = find.widgetWithText(ElevatedButton, 'Log in');
@@ -93,7 +93,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(repo.lastLoginRequest, isNotNull);
-    expect(repo.lastLoginRequest!.email, 'john@example.com');
+    expect(repo.lastLoginRequest!.username, 'johndoe');
     expect(repo.lastLoginRequest!.password, 'secret123');
     expect(find.text('Welcome to TaskFlow!'), findsOneWidget);
   });
@@ -107,7 +107,7 @@ void main() {
     await tester.pumpWidget(_buildLoginApp(bloc));
 
     final fields = find.byType(TextFormField);
-    await tester.enterText(fields.at(0), 'john@example.com');
+    await tester.enterText(fields.at(0), 'johndoe');
     await tester.enterText(fields.at(1), 'wrongpass');
 
     final loginButton = find.widgetWithText(ElevatedButton, 'Log in');
@@ -119,3 +119,4 @@ void main() {
     expect(find.text('Welcome Back'), findsOneWidget);
   });
 }
+

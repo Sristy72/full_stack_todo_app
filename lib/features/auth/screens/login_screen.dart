@@ -45,7 +45,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
     context.read<AuthBloc>().add(
           Login(
-            usename: _usernameController.text.trim(),
+            username: _usernameController.text.trim(),
             password: _passwordController.text,
           ),
         );
@@ -98,15 +98,18 @@ class _LoginScreenState extends State<LoginScreen> {
                         text: 'Log in to pick up where you left off.',
                       ),
                       const SizedBox(height: 29),
-                      TextfieldTitleText(text: 'Email'),
+                      TextfieldTitleText(text: 'Username'),
                       const SizedBox(height: 7),
                       AppTextField(
                         controller: _usernameController,
                         borderRadius: 12,
-                        keyboardType: TextInputType.emailAddress,
-                        prefixIcon: const Icon(Icons.email_outlined),
-                        hint: 'Enter your mail account',
-                        validator: Validators.email,
+                        keyboardType: TextInputType.text,
+                        prefixIcon: const Icon(Icons.person_outline),
+                        hint: 'Enter your username',
+                        validator: (value) => Validators.required(
+                          value,
+                          fieldName: 'Username',
+                        ),
                       ),
                       const SizedBox(height: 17),
                       TextfieldTitleText(text: 'Password'),

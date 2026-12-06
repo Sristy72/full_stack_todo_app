@@ -1,10 +1,10 @@
 abstract class AuthEvent {}
 
 class Login extends AuthEvent {
-  final String usename;
+  final String username;
   final String password;
 
-  Login({required this.usename, required this.password});
+  Login({required this.username, required this.password});
 }
 
 class Signup extends AuthEvent {
