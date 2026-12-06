@@ -49,15 +49,15 @@ class _SignupScreenState extends State<SignupScreen> {
     FocusScope.of(context).unfocus();
 
     context.read<AuthBloc>().add(
-          Signup(
-            username: _usernameController.text.trim(),
-            email: _emailController.text.trim(),
-            firstName: _firstNameController.text.trim(),
-            lastName: _lastNameController.text.trim(),
-            phoneNumber: _phoneController.text.trim(),
-            password: _passwordController.text,
-          ),
-        );
+      Signup(
+        username: _usernameController.text.trim(),
+        email: _emailController.text.trim(),
+        firstName: _firstNameController.text.trim(),
+        lastName: _lastNameController.text.trim(),
+        phoneNumber: _phoneController.text.trim(),
+        password: _passwordController.text,
+      ),
+    );
   }
 
   @override

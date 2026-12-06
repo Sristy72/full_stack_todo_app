@@ -44,11 +44,11 @@ class _LoginScreenState extends State<LoginScreen> {
     FocusScope.of(context).unfocus();
 
     context.read<AuthBloc>().add(
-          Login(
-            username: _usernameController.text.trim(),
-            password: _passwordController.text,
-          ),
-        );
+      Login(
+        username: _usernameController.text.trim(),
+        password: _passwordController.text,
+      ),
+    );
   }
 
   @override
